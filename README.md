@@ -128,7 +128,7 @@ See [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 ## License
 
-Copyright 2026 Toby Cornish Consulting LLC. Source-available under the
+Copyright 2026 Toby C. Cornish. Source-available under the
 [PolyForm Noncommercial License 1.0.0](./LICENSE): free for any noncommercial use,
 including by universities, charities, public research and health organizations, and
 government, however they are funded. Commercial use needs a separate license. See
