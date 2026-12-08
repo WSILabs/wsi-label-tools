@@ -3,7 +3,7 @@
 **Redact the label image in whole-slide imaging (WSI) files — fast, reliable, pure Go.**
 
 ![Go 1.22+](https://img.shields.io/badge/go-1.22%2B-00ADD8?logo=go&logoColor=white)
-![License MIT](https://img.shields.io/badge/license-MIT-22c55e)
+[![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/License-PolyForm_Noncommercial_1.0.0-orange.svg)](./LICENSE)
 ![Platforms](https://img.shields.io/badge/platforms-linux%20%7C%20macOS%20%7C%20windows-6366f1)
 ![Release](https://img.shields.io/badge/release-v0.2.0-0ea5e9)
 ![Pure Go](https://img.shields.io/badge/pure_Go-no_CGo-00ADD8)
@@ -125,3 +125,15 @@ See [`docs/ROADMAP.md`](docs/ROADMAP.md).
 ## Keywords
 
 *whole-slide imaging · WSI · digital pathology · Aperio · SVS · TIFF · BigTIFF · label replacement · label redaction · de-identification · deidentification · PHI removal · anonymization · slide anonymizer · openslide · ImageScope · Grundium · ScanScope · digital pathology pipeline · pathology informatics · pathology data sharing · HIPAA-adjacent · pure Go*
+
+## License
+
+Copyright 2026 Toby Cornish Consulting LLC. Source-available under the
+[PolyForm Noncommercial License 1.0.0](./LICENSE): free for any noncommercial use,
+including by universities, charities, public research and health organizations, and
+government, however they are funded. Commercial use needs a separate license. See
+[WSILabs licensing](https://github.com/WSILabs/.github/blob/main/LICENSING.md) for what counts as
+commercial and how to get a license.
+
+The license covers running the `wsi-label` command line as well as its code. Versions
+up to v0.2.0 were released under the MIT License and keep that license.
