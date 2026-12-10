@@ -104,6 +104,43 @@ func TestSplice_RemoveMiddle(t *testing.T) {
 	}
 }
 
+// Fsync is on by default in the CLI, and the other splice tests leave it off.
+// On some Windows machines Sync on a write-only handle failed with "Access is
+// denied" (wsitools#38), so the temp output is opened read-write.
+func TestSplice_RemoveWithFsync(t *testing.T) {
+	in := buildTinyTIFF(t, 3)
+	out := filepath.Join(t.TempDir(), "out.tif")
+	f, err := os.Open(in)
+	if err != nil {
+		t.Fatalf("open: %v", err)
+	}
+	file, err := Parse(f)
+	f.Close()
+	if err != nil {
+		t.Fatalf("parse: %v", err)
+	}
+
+	if err := Splice(SpliceParams{
+		InPath: in, OutPath: out, File: file,
+		Mode: SpliceRemove, TargetIdx: 1, Fsync: true,
+	}); err != nil {
+		t.Fatalf("Splice with Fsync: %v", err)
+	}
+
+	fo, err := os.Open(out)
+	if err != nil {
+		t.Fatalf("open out: %v", err)
+	}
+	defer fo.Close()
+	outFile, err := Parse(fo)
+	if err != nil {
+		t.Fatalf("parse out: %v", err)
+	}
+	if len(outFile.IFDs) != 2 {
+		t.Errorf("IFDs = %d, want 2", len(outFile.IFDs))
+	}
+}
+
 func TestSplice_PrefixByteIdentical(t *testing.T) {
 	in := buildTinyTIFF(t, 3)
 	out := filepath.Join(t.TempDir(), "out.tif")
