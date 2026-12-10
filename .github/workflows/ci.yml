@@ -18,13 +18,14 @@ concurrency:
 # argument.
 
 jobs:
-  # Cross-platform compile smoke test. Fast: only `go build`, no tests,
-  # no system deps. Catches platform-specific regressions before a tag
-  # triggers goreleaser.
+  # Cross-platform build + unit tests. No system deps or downloaded fixtures:
+  # tests that need the fixture corpus skip without it, and the tifflow tests
+  # build their own TIFFs. Catches platform-specific regressions (e.g. file
+  # handling on Windows) before a tag triggers goreleaser.
   build:
-    name: build (${{ matrix.os }})
+    name: build + test (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 5
+    timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
@@ -36,11 +37,12 @@ jobs:
           go-version-file: go.mod
           cache: true
       - run: go build ./...
+      - run: go test ./...
 
   # Full Linux run: vet, tests, and cross-validation against the committed
   # CMU fixture. Only Linux because (a) tiffinfo + openslide system deps
-  # are packaged cleanly there, and (b) Go is cross-platform by design —
-  # the matrix job above covers compile-time platform issues.
+  # are packaged cleanly there, and (b) the matrix job above already runs
+  # the unit tests on every platform.
   test:
     name: test + cross-validate (linux)
     runs-on: ubuntu-latest

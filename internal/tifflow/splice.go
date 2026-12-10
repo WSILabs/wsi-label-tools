@@ -148,7 +148,9 @@ func doSplice(p SpliceParams) error {
 	defer in.Close()
 
 	outTmp := p.OutPath + fmt.Sprintf(".tmp-%d", os.Getpid())
-	out, err := os.OpenFile(outTmp, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o644)
+	// Read-write, not write-only: Sync on a write-only handle failed with
+	// "Access is denied" on some Windows machines (wsitools#38).
+	out, err := os.OpenFile(outTmp, os.O_CREATE|os.O_EXCL|os.O_RDWR, 0o644)
 	if err != nil {
 		return fmt.Errorf("create output: %w", err)
 	}

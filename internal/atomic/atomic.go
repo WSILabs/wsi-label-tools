@@ -17,7 +17,9 @@ func WriteAtomic(target string, write func(w *os.File) error, fsync bool) error 
 	tmpName := fmt.Sprintf(".%s.tmp-%d-%d", base, os.Getpid(), time.Now().UnixNano())
 	tmpPath := filepath.Join(dir, tmpName)
 
-	f, err := os.OpenFile(tmpPath, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o644)
+	// Read-write so Sync works on Windows machines that deny it on a
+	// write-only handle (wsitools#38).
+	f, err := os.OpenFile(tmpPath, os.O_CREATE|os.O_EXCL|os.O_RDWR, 0o644)
 	if err != nil {
 		return fmt.Errorf("create temp: %w", err)
 	}
